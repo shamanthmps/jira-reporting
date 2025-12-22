@@ -25,6 +25,7 @@ work-flows/
 
 ### Power Automate Workflows
 - **[Monthly CATS Reminder](workflows/power-automate/monthly-cats-reminder/)** - Automated monthly email reminder for CATS recording updates
+- - **[Daily Birthday Check](workflows/power-automate/daily-birthday-check/)** - Automated daily birthday wishes in Microsoft Teams
 ### AI Agent Workflows
 *Coming soon*
 
