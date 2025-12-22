@@ -24,8 +24,7 @@ work-flows/
 - **[Sprint Capacity Overview](workflows/jira/sprint-capacity/)** - Real-time sprint capacity reporting grouped by assignee
 
 ### Power Automate Workflows
-*Coming soon*
-
+- **[Monthly CATS Reminder](workflows/power-automate/monthly-cats-reminder/)** - Automated monthly email reminder for CATS recording updates
 ### AI Agent Workflows
 *Coming soon*
 
