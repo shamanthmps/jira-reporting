@@ -1,205 +1,61 @@
-# Jira Sprint Capacity Overview (Per Assignee)
+# Reusable Workflows Repository
 
-This document describes how to build a **real-time Jira sprint capacity report**, grouped by **assignee**, showing aggregated workload metrics for the **current sprint**.
+This repository stores reusable workflows, automation scripts, and templates for common tasks and processes.
 
-The setup uses:
-
-* Jira saved filters
-* Rich Filters
-* Rich Filter Statistics dashboard gadget
-
-Once configured, the report **automatically updates** as sprint data changes.
-
----
-
-## Objective
-
-Create a single dashboard view that shows, **per colleague**, for the **current sprint**:
-
-* Total Story Points
-* Total Original Estimate
-* Total Remaining Estimate
-
-This view is intended for:
-
-* Sprint planning & tracking
-* Capacity management
-* Delivery transparency
-
----
-
-## Step 1: Create a Jira Filter (Current Sprint)
-
-### 1.1 Open Advanced Search
-
-* Go to **Issues → Search for issues**
-* Switch to **Advanced (JQL)**
-
-### 1.2 Use JQL
-
-Example for a team (adjust component as needed):
-
-```jql
-project = CALMSERVICES
-AND component = IAMAvengers
-AND Sprint in openSprints()
-```
-
-For another team:
-
-```jql
-project = CALMSERVICES
-AND component = IAMVikings
-AND Sprint in openSprints()
-```
-
-### 1.3 Save the Filter
-
-* Click **Save as**
-* Use a clear naming convention:
+## Repository Structure
 
 ```
-IAM Avengers – Current Sprint
-IAM Vikings – Current Sprint
+work-flows/
+├── workflows/          # Organized workflow documentation
+│   ├── jira/          # Jira-related workflows
+│   │   └── sprint-capacity/  # Sprint capacity reporting workflow
+│   ├── power-automate/  # Power Automate workflows (coming soon)
+│   └── ai-agents/      # AI agent workflows (coming soon)
+├── templates/          # Reusable templates
+│   ├── README-template.md     # Template for documenting new workflows
+│   └── handover-template.md   # Template for workflow handovers
+├── docs/               # Additional documentation
+└── assets/             # Supporting files (images, diagrams, etc.)
 ```
 
-✅ This filter always points to the active sprint.
+## Available Workflows
 
----
+### Jira Workflows
+- **[Sprint Capacity Overview](workflows/jira/sprint-capacity/)** - Real-time sprint capacity reporting grouped by assignee
 
-## Step 2: Create a Rich Filter
+### Power Automate Workflows
+*Coming soon*
 
-### 2.1 Navigate to Rich Filters
+### AI Agent Workflows
+*Coming soon*
 
-* Go to **Issues → Rich Filters**
-* Click **Create Rich Filter**
+## Contributing New Workflows
 
-### 2.2 Configure
+When adding a new workflow to this repository:
 
-* **Name**
+1. Create a folder under the appropriate category in `workflows/`
+2. Use the [README template](templates/README-template.md) to document your workflow
+3. Include all necessary configuration files and screenshots
+4. Update this README to list the new workflow
 
-  ```
-  IAM Avengers – Sprint Load
-  ```
-* **Base filter**
+## Templates
 
-  * Select the saved filter from Step 1
-* Save the Rich Filter
+This repository includes templates to help maintain consistency:
 
-Repeat per team if needed.
+- **[Workflow README Template](templates/README-template.md)** - Use this when creating documentation for a new workflow
+- **[Handover Template](templates/handover-template.md)** - Use this when transferring ownership of a workflow
 
----
+## Best Practices
 
-## Step 3: Add the Dashboard Gadget
+- Keep workflows well-documented with clear prerequisites
+- Include screenshots or diagrams where helpful
+- Maintain version history for significant changes
+- Test workflows before committing
+- Use descriptive folder and file names
 
-### 3.1 Open Dashboard
+## Questions or Issues?
 
-* Navigate to your target dashboard (e.g. *IAM Overview*)
-* Click **Add gadget**
-
-### 3.2 Select Gadget Type
-
-Choose:
-
-```
-Rich Filter Statistics
-```
-
-⚠️ Do not use:
-
-* Filter Statistics
-* Two Dimensional Filter Statistics
-
-Only **Rich Filter Statistics** supports summed fields.
-
----
-
-## Step 4: Configure the Gadget
-
-### 4.1 General Settings
-
-* **Title**
-
-  ```
-  IAM Avengers – Sprint Capacity Overview
-  ```
-* **Rich filter**
-
-  * Select the Rich Filter created earlier
-* **Statistic type**
-
-  ```
-  Assignee
-  ```
-* **Show totals**
-
-  * Enabled
-* **Sort by**
-
-  ```
-  Natural
-  ```
-
----
-
-## Step 5: Add Metrics (Sum)
-
-In the **Values** section:
-
-Add the following fields using **Sum** calculation:
-
-| Field              | Calculation |
-| ------------------ | ----------- |
-| Story Points       | Sum         |
-| Original Estimate  | Sum         |
-| Remaining Estimate | Sum         |
-
-You should see:
-
-* Σ Story Points
-* Σ Original Estimate
-* Σ Remaining Estimate
-
-Save the gadget.
-
----
-
-## Final Result
-
-The dashboard displays a table grouped by **assignee**, showing aggregated sprint load per person.
-
-Example:
-
-| Assignee    | Σ Story Points | Σ Original Estimate | Σ Remaining Estimate |
-| ----------- | -------------- | ------------------- | -------------------- |
-| Developer A | 12             | 40h                 | 22h                  |
-| Developer B | 8              | 32h                 | 16h                  |
-| **Total**   | 27             | 311.5h              | 253.5h               |
-
----
-
-## Key Benefits
-
-* No sprint name updates required
-* Real-time visibility
-* One-click access via dashboard URL
-* Scales across teams
-
----
-
-## Reuse Pattern
-
-To replicate for another team:
-
-1. Clone the Jira filter
-2. Change team-specific criteria (e.g. component)
-3. Create a new Rich Filter
-4. Reuse the same gadget configuration
-
----
-
-## Notes
-
-* Time Spent can be added as an additional **Sum** value if needed
-* Permissions depend on filter visibility and dashboard access
-* Best suited for Scrum/Kanban teams using Jira Software
+If you have questions about any workflow or need help:
+1. Check the workflow's README file first
+2. Review the templates for guidance
+3. Reach out to the workflow owner listed in the documentation
